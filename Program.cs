@@ -10,9 +10,16 @@ switch (opcion)
 {
     case "1":
         Console.WriteLine("\n--- Lista de Tareas ---");
-        for (int i = 0; i < tareas.Count; i++)
+        if (tareas.Count == 0)
         {
-            Console.WriteLine($"{i + 1}. {tareas[i]}");
+            Console.WriteLine("No hay tareas pendientes.");
+        }
+        else
+        {
+            for (int i = 0; i < tareas.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {tareas[i]}");
+            }
         }
         break;
 
