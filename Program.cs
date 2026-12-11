@@ -26,6 +26,11 @@ do
             {
                 Console.WriteLine("No hay tareas registradas.");
             }
+            if (tareasHechas.TrueForAll(hecha => hecha))
+            {
+                Console.WriteLine("Todas las tareas ya están completadas.");
+                break;
+            }
             else
             {
                 for (int i = 0; i < tareas.Count; i++)
