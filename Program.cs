@@ -9,8 +9,13 @@ var opcion = Console.ReadLine();
 switch (opcion)
 {
     case "1":
-        // Lógica para listar tareas
+        Console.WriteLine("\n--- Lista de Tareas ---");
+        for (int i = 0; i < tareas.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {tareas[i]}");
+        }
         break;
+
     default:
         Console.WriteLine("Opción no válida.");
         break;
