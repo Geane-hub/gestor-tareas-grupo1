@@ -25,6 +25,7 @@ string opcion;
 
 do
 {
+    Console.WriteLine("\n=== GESTOR DE TAREAS ===");
     Console.WriteLine("1. Listar tareas");
     Console.WriteLine("2. Marcar tarea como hecha");
     Console.WriteLine("3. Agregar tarea");
@@ -177,11 +178,23 @@ do
                 {
                     int indice = numeroEliminar - 1;
 
-                    tareas.RemoveAt(indice);
-                    tareasHechas.RemoveAt(indice);
-                    prioridades.RemoveAt(indice);
+                    Console.Write(
+                        $"¿Está seguro de eliminar '{tareas[indice]}'? (S/N): ");
 
-                    Console.WriteLine("¡Tarea eliminada correctamente!");
+                    string confirmacion = Console.ReadLine()?.Trim().ToUpper() ?? "";
+
+                    if (confirmacion == "S")
+                    {
+                        tareas.RemoveAt(indice);
+                        tareasHechas.RemoveAt(indice);
+                        prioridades.RemoveAt(indice);
+
+                        Console.WriteLine("¡Tarea eliminada correctamente!");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Eliminación cancelada.");
+                    }
                 }
                 else
                 {
@@ -193,6 +206,10 @@ do
                 Console.WriteLine("Debe ingresar un número válido.");
             }
 
+            break;
+
+        case "5":
+            Console.WriteLine("Saliendo del programa...");
             break;
 
         default:
