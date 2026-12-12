@@ -25,11 +25,11 @@ string opcion;
 
 do
 {
-    Console.WriteLine("\n=== GESTOR DE TAREAS ===");
     Console.WriteLine("1. Listar tareas");
     Console.WriteLine("2. Marcar tarea como hecha");
     Console.WriteLine("3. Agregar tarea");
-    Console.WriteLine("4. Salir");
+    Console.WriteLine("4. Eliminar tarea");
+    Console.WriteLine("5. Salir");
     Console.Write("Elige una opción: ");
 
     opcion = Console.ReadLine() ?? "";
@@ -154,7 +154,45 @@ do
             break;
 
         case "4":
-            Console.WriteLine("Saliendo del programa...");
+            Console.WriteLine("\n--- ELIMINAR TAREA ---");
+
+            if (tareas.Count == 0)
+            {
+                Console.WriteLine("No hay tareas para eliminar.");
+                break;
+            }
+
+            // Mostrar las tareas disponibles
+            for (int i = 0; i < tareas.Count; i++)
+            {
+                string estado = tareasHechas[i] ? "Completada" : "Pendiente";
+                Console.WriteLine($"{i + 1}. {tareas[i]} - {estado}");
+            }
+
+            Console.Write("Ingrese el número de la tarea que desea eliminar: ");
+
+            if (int.TryParse(Console.ReadLine(), out int numeroEliminar))
+            {
+                if (numeroEliminar >= 1 && numeroEliminar <= tareas.Count)
+                {
+                    int indice = numeroEliminar - 1;
+
+                    tareas.RemoveAt(indice);
+                    tareasHechas.RemoveAt(indice);
+                    prioridades.RemoveAt(indice);
+
+                    Console.WriteLine("¡Tarea eliminada correctamente!");
+                }
+                else
+                {
+                    Console.WriteLine("Número de tarea no válido.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Debe ingresar un número válido.");
+            }
+
             break;
 
         default:
@@ -162,4 +200,4 @@ do
             break;
     }
 
-} while (opcion != "4");
+} while (opcion != "5");
