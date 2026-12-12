@@ -29,7 +29,8 @@ do
     Console.WriteLine("1. Listar tareas");
     Console.WriteLine("2. Marcar tarea como hecha");
     Console.WriteLine("3. Agregar tarea");
-    Console.WriteLine("4. Salir");
+    Console.WriteLine("4. Eliminar tarea");
+    Console.WriteLine("5. Salir");
     Console.Write("Elige una opción: ");
 
     opcion = Console.ReadLine() ?? "";
@@ -154,6 +155,75 @@ do
             break;
 
         case "4":
+            Console.WriteLine("\n--- ELIMINAR TAREA ---");
+
+            if (tareas.Count == 0)
+            {
+                Console.WriteLine("No hay tareas para eliminar.");
+                break;
+            }
+
+            // Mostrar las tareas disponibles
+            for (int i = 0; i < tareas.Count; i++)
+            {
+                string estado = tareasHechas[i] ? "Completada" : "Pendiente";
+                Console.WriteLine($"{i + 1}. {tareas[i]} - {estado}");
+            }
+
+            Console.Write("Ingrese el número de la tarea que desea eliminar: ");
+
+            if (int.TryParse(Console.ReadLine(), out int numeroEliminar))
+            {
+                if (numeroEliminar >= 1 && numeroEliminar <= tareas.Count)
+                {
+                    int indice = numeroEliminar - 1;
+
+                    Console.Write(
+                        $"¿Está seguro de eliminar '{tareas[indice]}'? (S/N): ");
+
+                    string confirmacion = Console.ReadLine()?.Trim().ToUpper() ?? "";
+
+                    if (confirmacion == "S")
+                    {
+                    tareas.RemoveAt(indice);
+                    tareasHechas.RemoveAt(indice);
+                    prioridades.RemoveAt(indice);
+
+                    Console.WriteLine("¡Tarea eliminada correctamente!");
+
+                    if (tareas.Count == 0)
+                    {
+                        Console.WriteLine("Ya no quedan tareas registradas.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("\n--- TAREAS RESTANTES ---");
+
+                        for (int i = 0; i < tareas.Count; i++)
+                        {
+                            string estado = tareasHechas[i] ? "Completada" : "Pendiente";
+                            Console.WriteLine($"{i + 1}. {tareas[i]} - {estado}");
+                        }
+                    }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Eliminación cancelada.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Número de tarea no válido.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Debe ingresar un número válido.");
+            }
+
+            break;
+
+        case "5":
             Console.WriteLine("Saliendo del programa...");
             break;
 
@@ -162,4 +232,4 @@ do
             break;
     }
 
-} while (opcion != "4");
+} while (opcion != "5");
