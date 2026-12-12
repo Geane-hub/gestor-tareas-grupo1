@@ -185,11 +185,26 @@ do
 
                     if (confirmacion == "S")
                     {
-                        tareas.RemoveAt(indice);
-                        tareasHechas.RemoveAt(indice);
-                        prioridades.RemoveAt(indice);
+                    tareas.RemoveAt(indice);
+                    tareasHechas.RemoveAt(indice);
+                    prioridades.RemoveAt(indice);
 
-                        Console.WriteLine("¡Tarea eliminada correctamente!");
+                    Console.WriteLine("¡Tarea eliminada correctamente!");
+
+                    if (tareas.Count == 0)
+                    {
+                        Console.WriteLine("Ya no quedan tareas registradas.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("\n--- TAREAS RESTANTES ---");
+
+                        for (int i = 0; i < tareas.Count; i++)
+                        {
+                            string estado = tareasHechas[i] ? "Completada" : "Pendiente";
+                            Console.WriteLine($"{i + 1}. {tareas[i]} - {estado}");
+                        }
+                    }
                     }
                     else
                     {
