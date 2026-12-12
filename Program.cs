@@ -1,9 +1,25 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
-var tareas = new List<string> { "Estudiar Git", "Hacer el deber" };
-var tareasHechas = new List<bool> { false, false };
+var tareas = new List<string>
+{
+    "Estudiar Git",
+    "Hacer el deber"
+};
+
+var tareasHechas = new List<bool>
+{
+    false,
+    false
+};
+
+var prioridades = new List<int>
+{
+    1,
+    3
+};
 
 string opcion;
 
@@ -12,7 +28,8 @@ do
     Console.WriteLine("\n=== GESTOR DE TAREAS ===");
     Console.WriteLine("1. Listar tareas");
     Console.WriteLine("2. Marcar tarea como hecha");
-    Console.WriteLine("3. Salir");
+    Console.WriteLine("3. Agregar tarea");
+    Console.WriteLine("4. Salir");
     Console.Write("Elige una opción: ");
 
     opcion = Console.ReadLine() ?? "";
@@ -20,29 +37,37 @@ do
     switch (opcion)
     {
         case "1":
-            Console.WriteLine("\n--- Lista de Tareas ---");
+            Console.WriteLine("\n--- LISTA DE TAREAS POR PRIORIDAD ---");
 
             if (tareas.Count == 0)
             {
                 Console.WriteLine("No hay tareas registradas.");
             }
-            if (tareasHechas.TrueForAll(hecha => hecha))
-            {
-                Console.WriteLine("Todas las tareas ya están completadas.");
-                break;
-            }
             else
             {
-                for (int i = 0; i < tareas.Count; i++)
+                var tareasOrdenadas = Enumerable.Range(0, tareas.Count)
+                    .OrderBy(i => prioridades[i]);
+
+                foreach (int i in tareasOrdenadas)
                 {
-                    string estado = tareasHechas[i] ? "Hecha" : "Pendiente";
-                    Console.WriteLine($"{i + 1}. {tareas[i]} - {estado}");
+                    string estado = tareasHechas[i] ? "Completada" : "Pendiente";
+
+                    string prioridadTexto = prioridades[i] switch
+                    {
+                        1 => "Alta",
+                        2 => "Media",
+                        3 => "Baja",
+                        _ => "No definida"
+                    };
+
+                    Console.WriteLine(
+                        $"{i + 1}. {tareas[i]} | Prioridad: {prioridadTexto} | Estado: {estado}");
                 }
             }
             break;
 
         case "2":
-            Console.WriteLine("\n--- Marcar tarea como hecha ---");
+            Console.WriteLine("\n--- MARCAR TAREA COMO HECHA ---");
 
             if (tareas.Count == 0)
             {
@@ -52,8 +77,14 @@ do
 
             for (int i = 0; i < tareas.Count; i++)
             {
-                string estado = tareasHechas[i] ? "Hecha" : "Pendiente";
+                string estado = tareasHechas[i] ? "Completada" : "Pendiente";
                 Console.WriteLine($"{i + 1}. {tareas[i]} - {estado}");
+            }
+
+            if (tareasHechas.TrueForAll(hecha => hecha))
+            {
+                Console.WriteLine("Todas las tareas ya están completadas.");
+                break;
             }
 
             Console.Write("Ingrese el número de la tarea: ");
@@ -84,6 +115,45 @@ do
             break;
 
         case "3":
+            Console.WriteLine("\n--- AGREGAR TAREA ---");
+
+            Console.Write("Ingrese el nombre de la tarea: ");
+            string nombre = Console.ReadLine()?.Trim() ?? "";
+
+            if (string.IsNullOrWhiteSpace(nombre))
+            {
+                Console.WriteLine("El nombre de la tarea no puede estar vacío.");
+                break;
+            }
+
+            Console.WriteLine("Prioridades:");
+            Console.WriteLine("1. Alta");
+            Console.WriteLine("2. Media");
+            Console.WriteLine("3. Baja");
+            Console.Write("Seleccione la prioridad: ");
+
+            if (int.TryParse(Console.ReadLine(), out int prioridad))
+            {
+                if (prioridad >= 1 && prioridad <= 3)
+                {
+                    tareas.Add(nombre);
+                    tareasHechas.Add(false);
+                    prioridades.Add(prioridad);
+
+                    Console.WriteLine("¡Tarea agregada correctamente!");
+                }
+                else
+                {
+                    Console.WriteLine("La prioridad debe estar entre 1 y 3.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Debe ingresar un número válido.");
+            }
+            break;
+
+        case "4":
             Console.WriteLine("Saliendo del programa...");
             break;
 
@@ -92,5 +162,5 @@ do
             break;
     }
 
-} while (opcion != "3");
+} while (opcion != "4");
 
